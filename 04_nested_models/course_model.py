@@ -19,27 +19,14 @@ class Course(BaseModel):
     title: str
     modules: List["Module"]
 
-data = {
-    "id": 1,
-    "title": "Python",
-    "modules": [
-        {
-            "id": 1,
-            "name": "Introduction",
-            "lessons": [
-                {"id": 1, "title": "Basics"},
-                {"id": 2, "title": "Variables"}
-            ]
-        },
-        {
-            "id": 2,
-            "name": "Functions",
-            "lessons": [
-                {"id": 3, "title": "Function Definition"},
-                {"id": 4, "title": "Function Arguments"}
-            ]
-        }
-    ]
-}
+lesson1 = Lesson(id=101, title="Python Basics")
+lesson2 = Lesson(id=102, title="Python Functions")
 
-print(Course(**data))
+module1 = Module(id=1, name="Introduction", lessons=[lesson1, lesson2])
+module2 = Module(id=2, name="Functions", lessons=[lesson1, lesson2])
+
+course = Course(id=1, title="Python", modules=[module1, module2])
+
+print(lesson1.model_dump_json())
+print(module1)
+print(course)
